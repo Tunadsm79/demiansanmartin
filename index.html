@@ -182,6 +182,26 @@ footer{background:var(--ink);color:#7F8D96;font-size:14px;padding:0 0 30px;text-
 .wantbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,52px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 40px 80px -40px rgba(17,27,34,.45),0 10px 24px -12px rgba(17,27,34,.12);border-top:5px solid var(--tag)}
 .wantbox .head{margin-bottom:clamp(20px,3vw,32px)}
 .wantbox .head h2{text-align:center}
+.skillsec{background:var(--paper)}
+#skills .skills{gap:clamp(14px,2vw,20px);border-top:0}
+#skills .skills>div{background:#fff;border:1px solid var(--line);border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);border-radius:16px;padding:clamp(18px,2.2vw,26px);box-shadow:0 24px 48px -30px rgba(17,27,34,.38),0 6px 16px -10px rgba(17,27,34,.10);text-align:center}
+#skills .skills>div:nth-child(n){padding-left:clamp(18px,2.2vw,26px);border-left:1px solid var(--line)}
+#skills .skills b{font-size:23px;margin-bottom:10px}
+#skills .skills b::after{content:"";display:block;width:36px;height:3px;background:var(--tag);margin:10px auto 0;border-radius:2px}
+#skills .skills span{display:block;font-size:16.5px;line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.5vw,28px);align-items:stretch}
+.tile{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;border-top:5px solid var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.tshot{background:#E3E8EC;border-bottom:1px solid var(--line)}
+.tshot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.tbody{padding:clamp(18px,2.5vw,28px);flex:1}
+.tbody h3{font-size:clamp(26px,2.6vw,32px);margin:0 0 12px}
+.sys .tile .ticks li{color:var(--body)}
+.sys .tile .ticks li::before{background:var(--tag)}
+.tfoot{display:flex;justify-content:space-between;gap:12px;padding:12px clamp(18px,2.5vw,28px);font:600 12.5px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:#fff}
+.tfoot.live{background:var(--ink)}
+.tfoot.live span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3DDC84;margin-right:8px;vertical-align:1px}
+.tfoot.concept{background:#8A96A0}
+@media (max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}}
 #experience .jobwide{grid-template-columns:minmax(0,1fr);gap:18px}
 #experience .jobwide>div:first-child{text-align:center}
 #experience .jobwide h3{font-size:clamp(28px,3vw,34px)}
@@ -257,35 +277,34 @@ footer{background:var(--ink);color:#7F8D96;font-size:14px;padding:0 0 30px;text-
 
 <section class="sys" id="system"><div class="wrap">
   <div class="head"><div><span class="lbl">WHAT I BUILD</span><h2>I build the software, then run the business on it.</h2></div><p>This isn't a demo. It's a working system, built in 350+ hours with AI. Real parts went through it from start to finish: pulled from a salvaged boat, identified, priced, listed and sold to a buyer.</p></div>
-  <div class="sysgrid">
-    <div class="how">
-      <p>What it does, end to end:</p>
-      <ul class="ticks one">
-        <li>A phone app captures each part with photos in the yard.</li>
-        <li>AI reads the part numbers from the photos and researches them, and a second AI check reviews the work before I approve it.</li>
-        <li>Prices come from dealer retail and current market data, with suggested quick, normal and premium prices.</li>
-        <li>Listings are written by fixed rules that block any claim the evidence doesn't support, then post straight to eBay.</li>
-        <li>Barcode labels and scan-to-bin put-away track where every part is.</li>
-        <li>The same inventory feeds an online store kept in sync with eBay.</li>
-        <li>Dashboards show every part's stage and what each boat or engine has brought in.</li>
-        <li>It is built to run more than one business, each with its own inventory.</li>
-      </ul>
-    </div>
-    <div class="shots">
-      <figure class="wide"><img src="br-store.jpg" alt="The online parts store" loading="lazy"><figcaption><b>The online store</b>Synced with eBay so an item never sells twice.</figcaption></figure>
-      <figure><img src="br-ident.jpg" alt="AI part identification with photos and evidence" loading="lazy"><figcaption><b>AI identification</b>Every fact backed by evidence.</figcaption></figure>
-      <figure><img src="br-engines.jpg" alt="Engine tracking from teardown to shelf" loading="lazy"><figcaption><b>Engine tracking</b>Every part tied to its source.</figcaption></figure>
-    </div>
+  <div class="tiles">
+    <article class="tile">
+      <div class="tshot"><img src="br-store.jpg" alt="The Bilge Rat online parts store" loading="lazy"></div>
+      <div class="tbody">
+        <h3>Bilge Rat parts platform</h3>
+        <ul class="ticks one">
+          <li>A phone app captures each part with photos in the yard.</li>
+          <li>AI reads part numbers from the photos, and a second AI check reviews the work.</li>
+          <li>Prices come from dealer retail and current market data.</li>
+          <li>Listings post straight to eBay, and an online store stays in sync.</li>
+          <li>Barcode labels and dashboards track every part from boat to buyer.</li>
+        </ul>
+      </div>
+      <div class="tfoot live"><span>BUILT AND USED</span><span>REAL PARTS SOLD</span></div>
+    </article>
+    <article class="tile">
+      <div class="tshot"><img src="bx-shops.jpg" alt="Repair shop portal concept for an auto recycler" loading="lazy"></div>
+      <div class="tbody">
+        <h3>Auto recycler portal</h3>
+        <ul class="ticks one">
+          <li>Built from a local auto recycler's real listings.</li>
+          <li>Repair shops search by VIN, order after hours and reorder in one click.</li>
+          <li>Every part shows the vehicles it fits, so there are fewer returns and fewer "will this fit?" calls.</li>
+        </ul>
+      </div>
+      <div class="tfoot concept"><span>CONCEPT</span><span>PREVIEW ONLY</span></div>
+    </article>
   </div>
-</div></section>
-
-<section class="also"><div class="wrap">
-  <div class="head"><div><span class="lbl">ALSO BUILT</span><h2>The same approach, a different yard.</h2></div><p>A concept built from a local auto recycler's real listings: repair shops order by VIN, and every part shows the vehicles it fits.</p></div>
-  <div class="alsogrid">
-    <figure><img src="bx-shops.jpg" alt="Repair shop portal concept" loading="lazy"><figcaption><b>A portal for repair shops</b>Search by VIN, order after hours, reorder in one click.</figcaption></figure>
-    <figure><img src="bx-part.jpg" alt="Part page with a fit check" loading="lazy"><figcaption><b>A fit check before they buy</b>Fewer returns and fewer "will this fit?" calls.</figcaption></figure>
-  </div>
-  <p class="note">Concept preview only, built to show what's possible.</p>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -330,15 +349,15 @@ footer{background:var(--ink);color:#7F8D96;font-size:14px;padding:0 0 30px;text-
   </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
+<section id="skills" class="skillsec"><div class="wrap">
   <div class="head"><div><span class="lbl">SKILLS</span><h2>What I bring.</h2></div><p>Software I build with AI, and the operations know-how to put it to work.</p></div>
   <div class="skills">
     <div><b>AI and software</b><span>Building tools and full systems with AI coding assistants; automation, dashboards and reporting</span></div>
     <div><b>Marketplaces and stores</b><span>eBay Seller Hub, Shopify (registered Shopify Partner), Google Shopping, Facebook Marketplace</span></div>
     <div><b>Parts</b><span>Marine part identification, OEM parts diagrams, pricing research, condition grading</span></div>
     <div><b>Operations</b><span>Barcode inventory, warehouse layout, shipping and returns, training staff</span></div>
-    <div><b>Hands-on</b><span>Diesel and marine mechanics, product photography</span></div>
-    <div><b>License</b><span>CDL</span></div>
+    <div><b>Analytics and marketing</b><span>Google Analytics, Microsoft Clarity, marketing campaigns, sales projections</span></div>
+    <div><b>Hands-on</b><span>Diesel and marine mechanics, product photography; CDL</span></div>
   </div>
 </div></section>
 
