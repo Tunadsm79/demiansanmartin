@@ -55,6 +55,7 @@ section{padding:72px 0}
 figure{margin:0 0 22px}
 figure img{border-radius:10px;border:1px solid rgba(255,255,255,.15);width:100%}
 figcaption{color:#C9D4DB;font-size:16px;margin-top:8px}
+.col>figure:last-child{margin-bottom:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 .note{margin-top:16px;max-width:820px}
 .dark{background:var(--ink)} .dark h2{color:#fff} .dark p.big{color:#E6ECEF;font-size:23px;max-width:860px}
@@ -175,13 +176,15 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <h2>The system, running</h2>
   <figure class="wide"><img src="br-review.jpg" alt="The review screen: worker online, backup confirmed, parts moving from review to eBay" loading="lazy"><figcaption>The review desk. Every part shows where it stands, from "needs you" to listed on eBay, with the AI worker and the latest backup checked at the top.</figcaption></figure>
   <figure class="wide"><img src="br-rules.jpg" alt="The identification rules showing what is verified and what photo would settle it" loading="lazy"><figcaption>The identification rules. Nothing is called "identified" until the maker and part number are verified. When they aren't, it asks for the one photo that would settle it.</figcaption></figure>
-  <div class="two">
+  <div class="two cols">
+    <div class="col">
     <figure><img src="br-ident.jpg" alt="AI part identification with photos and evidence" loading="lazy"><figcaption>AI identification with the photos and evidence behind it.</figcaption></figure>
+    <figure><img src="br-boat-full.jpg" alt="Design for a whole-boat page: a 1992 Sea Ray Sedan Bridge in the travel lift, its specs, parts pulled so far, and the big pieces still aboard with a way to ask for each" loading="lazy"><figcaption>The design for a page per boat being parted out: the boat, its specs, what's been pulled and what's still aboard. Designed, not live yet.</figcaption></figure>
+    </div>
+    <div class="col">
     <figure><img src="br-engines.jpg" alt="Tracking every engine from teardown" loading="lazy"><figcaption>Every engine tracked from teardown.</figcaption></figure>
-  </div>
-  <div class="two">
-    <figure><img src="br-listing-full.jpg" alt="A finished part page on the store" loading="lazy"><figcaption>A finished part on the store: real photos, condition, what it fits.</figcaption></figure>
     <figure><img src="br-locker.jpg" alt="The online parts store with categories and brands" loading="lazy"><figcaption>The store, sorted by category and engine brand, kept in sync with eBay.</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
