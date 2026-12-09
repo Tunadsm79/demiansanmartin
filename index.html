@@ -104,6 +104,7 @@ section{padding-block:clamp(56px,7vw,96px)}
 /* the system */
 .sys{background:var(--sea);color:#E8EEF1}
 .sys h2{color:#fff}
+.sysmore{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}.sysmore span{color:#B7C6CF;font-size:17px}.btn.sysbtn{background:#E4572E;border-color:#E4572E;color:#fff}.btn.sysbtn:hover{background:#C94622}
 .sys .head p{color:#B7C6CF}
 .sys .lbl{color:#F08A62}
 .sys .ticks li{color:#CFDAE0}
@@ -327,6 +328,7 @@ footer{background:var(--ink);color:#7F8D96;font-size:14px;padding:0 0 30px;text-
       <div class="tfoot concept"><span>CONCEPT</span><span>PREVIEW ONLY</span></div>
     </article>
   </div>
+  <div class="sysmore"><a class="btn solid sysbtn" href="/built.html">See how I built it with Claude &rarr;</a><span>The full case study: the workflow, the numbers and the system running.</span></div>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -442,8 +444,9 @@ var W3K='793880fe-3883-4ca7-bd3a-c33b97d4d3ba';
   if(navigator.webdriver||/bot|crawl|spider|slurp|preview|headless|facebookexternalhit|linkedin|lighthouse|pingdom|monitor/i.test(ua0))return;
   var day=new Date().toISOString().slice(0,10),k='csms_seen_'+PAGE.replace(/\W+/g,'_');
   if(localStorage.getItem(k)===day)return;
-  var sent=false,evs=['pointermove','pointerdown','scroll','touchstart','keydown','wheel'];
-  function go(){if(sent)return;sent=true;evs.forEach(function(e){removeEventListener(e,go,true)});window.__csms={sent:true,page:PAGE};
+  if(screen.width>=640&&screen.height<=600)return;
+  var sent=false,evs=['pointerdown','touchstart','keydown','wheel','scroll'],y0=window.scrollY;
+  function go(e){if(sent)return;if(e&&e.type==='scroll'&&(!e.isTrusted||Math.abs(window.scrollY-y0)<150))return;if(e&&e.isTrusted===false)return;sent=true;evs.forEach(function(e){removeEventListener(e,go,true)});window.__csms={sent:true,page:PAGE};
   localStorage.setItem(k,day);
   var ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)?'Tablet':(/Mobi|Android|iPhone/i.test(ua)?'Phone':'Computer');
   var t=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});

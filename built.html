@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Case study: a complete AI parts system built with Claude inside a working salvage yard.">
+<meta name="theme-color" content="#111B22">
+<meta property="og:title" content="Built with Claude: a working parts operation">
+<meta property="og:image" content="https://demiansanmartin.com/og-image.png">
+<title>Built with Claude · Demian San Martin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111B22;--body:#3E4C56;--muted:#66757F;--line:#E2E7EA;--sea:#0F2A3A;--tag:#E4572E;--manila:#F1E2BC;--paper:#F4F6F7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:500 18.5px/1.55 "Barlow Semi Condensed","IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit} img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Barlow Condensed","IBM Plex Sans",sans-serif;line-height:1;margin:0}
+h1{font-size:clamp(42px,6vw,72px);font-weight:800;margin:14px 0 20px}
+h2{font-size:clamp(34px,4.4vw,50px);font-weight:800;margin-bottom:18px}
+h3{font-size:24px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 14px;color:var(--body)}
+.lbl{font:600 12.5px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--tag);margin:0}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.me{font:800 23px/1 "Barlow Condensed",sans-serif;text-decoration:none;white-space:nowrap}
+.me span{color:var(--tag)}
+nav.top .links{margin-left:auto;display:flex;gap:20px;align-items:center}
+nav.top .links a{text-decoration:none;font-size:15px;color:var(--body)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:10px;font:600 17.5px/1.2 "Barlow Semi Condensed",sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:#fff;white-space:nowrap}
+.btn.solid{background:var(--ink);color:#fff}
+nav.top .btn{min-height:0;padding:9px 16px;font-size:14.5px;border-radius:8px;color:#fff!important}
+section{padding:72px 0}
+.hero{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+.lede{font-size:21px;max-width:860px}
+.sub{max-width:760px;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.stats div{border:1px solid var(--line);border-top:4px solid var(--tag);border-radius:10px;padding:18px 18px 16px;background:#fff}
+.stats b{display:block;font:800 40px/1 "Barlow Condensed",sans-serif;color:var(--tag)}
+.stats span{display:block;margin-top:6px;color:var(--body);font-size:16px;line-height:1.3}
+.stats.big b{font-size:52px}
+.band{background:var(--paper)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cols3>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.cols3 p{margin:0}
+.flow{list-style:none;counter-reset:s;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.flow li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:12px;padding:18px 18px 18px 64px;color:var(--body)}
+.flow li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--sea);color:#fff;font:700 18px/32px "Barlow Condensed",sans-serif;text-align:center}
+.flow b{color:var(--ink)}
+.shots{background:var(--sea)} .shots h2{color:#fff}
+figure{margin:0 0 22px}
+figure img{border-radius:10px;border:1px solid rgba(255,255,255,.15);width:100%}
+figcaption{color:#C9D4DB;font-size:16px;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.note{margin-top:16px;max-width:820px}
+.dark{background:var(--ink)} .dark h2{color:#fff} .dark p.big{color:#E6ECEF;font-size:23px;max-width:860px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn.light{background:var(--tag);border-color:var(--tag);color:#fff}
+.btn.ghost{background:transparent;border-color:#fff;color:#fff}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.cols3,.flow,.two{grid-template-columns:1fr}nav.top .links a:not(.btn){display:none}section{padding:52px 0}}
+</style>
+<script>try{if(localStorage.getItem('csms_me')!=='1'&&!/[?&]me=1/.test(location.search)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpzyjlzcku");}}catch(e){}</script>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="me" href="/">Demian <span>San Martin</span></a>
+  <div class="links"><a href="/">Home</a><a href="/resume.html">Resume</a><a class="btn solid" href="mailto:demiansanmartin746@gmail.com">Email me</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="lbl">CASE STUDY · BUILT WITH CLAUDE</p>
+  <h1>A working parts operation,<br>built from the floor up with AI.</h1>
+  <p class="lede">In June 2026 I took over the parts department at a Gulf Coast marine salvage yard. Used marine parts are hard to identify: there's no VIN to look up, part numbers are often worn off, and one engine can come in dozens of variations. Parts were stacked on shelves with no bin locations, no record of which engine they came off, and listings that didn't match the shelf. I designed a complete system to fix it and built it with Claude. Claude writes the code. I design it, direct it, test it on real parts and run it every day.</p>
+  <div class="stats">
+    <div><b>88,000+</b><span>lines of code</span></div>
+    <div><b>1,240+</b><span>automated tests</span></div>
+    <div><b>350+</b><span>hours of building</span></div>
+    <div><b>55</b><span>database upgrades, each backed up and rehearsed first</span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>How it was built</h2>
+  <div class="cols3">
+    <div><h3>I design it</h3><p>I worked out the workflow on the floor: how a part comes off an engine, where it sits, who touches it next, what has to be true before it can be sold. Every screen and rule starts from that.</p></div>
+    <div><h3>Claude builds it</h3><p>Claude is my core tool and writes all the code, against a written spec, 35 recorded design decisions and a running list of lessons learned. For research and fact-checking I cross-check with ChatGPT, Perplexity and Grok. None of them touch the code.</p></div>
+    <div><h3>Nothing goes live blind</h3><p>Every change goes the same way: review, plan, my approval, build, automated tests, release. Database changes are backed up and rehearsed first. Backups run daily and have been test-restored.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>From the engine to the shipping label</h2>
+  <p class="sub">One system runs the whole chain. Each step hands off to the next, so nothing gets lost between people.</p>
+  <ol class="flow">
+    <li><b>Engine intake and capture.</b> Each donor engine or boat is registered from its ID plate. A phone app photographs each part and gives it a SKU tied to that engine for good. It works offline and syncs when there's signal.</li>
+    <li><b>Teardown in bins.</b> Work moves through dismantling, cleaning, photography and shelving, with a clear "what's next" card and a timer at every step.</li>
+    <li><b>Photos and AI identification.</b> AI reads the photos and markings, then labels every claim as verified, likely or unknown, with the evidence behind it. A Claude model gives each part a second look, nothing becomes verified until a person confirms it, and if a part can't be confirmed, the system asks for the exact photo that would settle it.</li>
+    <li><b>Pricing by the rules.</b> The starting price comes from what other used-parts shops ask for the same part number, plus the dealer's new price. eBay's own listings are never used to set prices, because eBay's API rules forbid it. A person sets the final price.</li>
+    <li><b>Listing and approval.</b> The system writes the listing. A person reviews and approves it. Nothing is posted without that approval, and an unidentified part can only be listed with a clear warning.</li>
+    <li><b>Selling everywhere at once.</b> One record lists to eBay through its API, the online store and Google Shopping. Every five minutes the system checks eBay and the store, so a part that sells in one place comes down in the other.</li>
+    <li><b>Shelf and scanner.</b> Every rack, shelf and bin has an address and a printed label. Moving a part is a scan of the part, then a scan of the bin.</li>
+    <li><b>Owner dashboard.</b> Live sales, inventory and the season plan, with a built-in Claude assistant the owner can question in plain English. A mechanic can look up parts from the shop floor.</li>
+  </ol>
+</div></section>
+
+<section class="shots"><div class="wrap">
+  <h2>The system, running</h2>
+  <figure class="wide"><img src="br-review.jpg" alt="The review screen: worker online, backup confirmed, parts moving from review to eBay" loading="lazy"><figcaption>The review desk. Every part shows where it stands, from "needs you" to listed on eBay, with the AI worker and the latest backup checked at the top.</figcaption></figure>
+  <figure class="wide"><img src="br-rules.jpg" alt="The identification rules showing what is verified and what photo would settle it" loading="lazy"><figcaption>The identification rules. Nothing is called "identified" until the maker and part number are verified. When they aren't, it asks for the one photo that would settle it.</figcaption></figure>
+  <div class="two">
+    <figure><img src="br-ident.jpg" alt="AI part identification with photos and evidence" loading="lazy"><figcaption>AI identification with the photos and evidence behind it.</figcaption></figure>
+    <figure><img src="br-engines.jpg" alt="Tracking every engine from teardown" loading="lazy"><figcaption>Every engine tracked from teardown.</figcaption></figure>
+  </div>
+  <div class="two">
+    <figure><img src="br-listing-full.jpg" alt="A finished part page on the store" loading="lazy"><figcaption>A finished part on the store: real photos, condition, what it fits.</figcaption></figure>
+    <figure><img src="br-locker.jpg" alt="The online parts store with categories and brands" loading="lazy"><figcaption>The store, sorted by category and engine brand, kept in sync with eBay.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Getting it in front of buyers</h2>
+  <div class="cols3">
+    <div><h3>eBay</h3><p>Parts post straight from the system through eBay's own API, with item details filled in from the verified records.</p></div>
+    <div><h3>Bilge Rat Salvage Co. and Google</h3><p>I built a branded online store, synced with eBay, so buyers can shop by category and engine brand. Its parts also show up on Google Shopping.</p></div>
+    <div><h3>Facebook</h3><p>A Bilge Rat Facebook page works as a daily sales floor, with short teardown clips I shoot on a GoPro and edit myself.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Results</h2>
+  <div class="stats big">
+    <div><b>+122%</b><span>eBay impressions</span></div>
+    <div><b>+87%</b><span>listing views</span></div>
+    <div><b>+83%</b><span>units sold</span></div>
+    <div><b>$0</b><span>ad spend</span></div>
+  </div>
+  <p class="note">eBay's own traffic report, my first 90 days, all organic. Processed, shelved inventory nearly tripled, and the weekly sales pace doubled after I took over, compared with the previous manager's first 115 days.</p>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>What this shows</h2>
+  <p class="big">I walk into a messy operation, find where the time and money are leaking, and build the AI workflow that fixes it, working with Claude instead of a traditional engineering team. Then I stay with it after launch until the people using it can run it themselves.</p>
+  <div class="ctas">
+    <a class="btn solid light" href="https://bilgeratsalvageco.com" target="_blank" rel="noopener">See the live store</a>
+    <a class="btn ghost" href="https://tunadsm79.github.io/biloxi-auto-preview/" target="_blank" rel="noopener">Auto recycler preview</a>
+    <a class="btn ghost" href="/resume.html">Read my resume</a>
+    <a class="btn ghost" href="mailto:demiansanmartin746@gmail.com">Email me</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Demian San Martin · Gulfport, Mississippi · demiansanmartin746@gmail.com<br><small>This site uses Microsoft Clarity to see how visitors use it.</small></div></footer>
+<script>window.CSMS_PAGE="Built with Claude page (job site)";
+var W3K='793880fe-3883-4ca7-bd3a-c33b97d4d3ba';
+(function(){try{
+  var PAGE=window.CSMS_PAGE||'preview';
+  var q=new URLSearchParams(location.search);
+  if(q.get('me')==='1'){localStorage.setItem('csms_me','1')}
+  if(q.get('me')==='0'){localStorage.removeItem('csms_me')}
+  if(localStorage.getItem('csms_me')==='1')return;
+  var ua0=navigator.userAgent;
+  if(navigator.webdriver||/bot|crawl|spider|slurp|preview|headless|facebookexternalhit|linkedin|lighthouse|pingdom|monitor/i.test(ua0))return;
+  var day=new Date().toISOString().slice(0,10),k='csms_seen_'+PAGE.replace(/\W+/g,'_');
+  if(localStorage.getItem(k)===day)return;
+  if(screen.width>=640&&screen.height<=600)return;
+  var sent=false,evs=['pointerdown','touchstart','keydown','wheel','scroll'],y0=window.scrollY;
+  function go(e){if(sent)return;if(e&&e.type==='scroll'&&(!e.isTrusted||Math.abs(window.scrollY-y0)<150))return;if(e&&e.isTrusted===false)return;sent=true;evs.forEach(function(e){removeEventListener(e,go,true)});window.__csms={sent:true,page:PAGE};
+  localStorage.setItem(k,day);
+  var ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)?'Tablet':(/Mobi|Android|iPhone/i.test(ua)?'Phone':'Computer');
+  var t=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  var src=q.get('r')?('Tagged link: '+q.get('r')):(document.referrer?document.referrer:'Direct link (email, text or typed in)');
+  var vk='csms_visits',vn=(parseInt(localStorage.getItem(vk)||'0',10)+1);localStorage.setItem(vk,String(vn));
+  var fs=localStorage.getItem('csms_first')||day;localStorage.setItem('csms_first',fs);
+  var who=vn===1?'First visit from this browser':('Returning visitor: day '+vn+' they have come back (first seen '+fs+')');
+  function send(geo){if(window.__csms&&geo&&geo.city)window.__csms.city=geo.city;fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:W3K,subject:'Someone opened the '+PAGE+(geo&&geo.city?' ('+geo.city+')':''),from_name:'Preview alert',
+      message:'The '+PAGE+' was just opened.',when:t+' (Central time)',came_from:src,page:location.pathname+(location.hash||''),
+      approx_location:geo?[geo.city,geo.region,geo.country].filter(Boolean).join(', '):'unknown',
+      network:geo&&geo.org?geo.org:'unknown',visitor:who,device:dev,screen:screen.width+'x'+screen.height,language:navigator.language})});}
+  var done=false;function fin(g){if(done)return;done=true;send(g)}
+  setTimeout(function(){fin(null)},4000);
+  fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(function(j){if(j&&!j.error)fin({city:j.city,region:j.region,country:j.country_name,org:j.org});else throw 0})
+  .catch(function(){fetch('https://ipwho.is/').then(function(r){return r.json()}).then(function(j){fin({city:j.city,region:j.region,country:j.country,org:j.connection&&(j.connection.org||j.connection.isp)})}).catch(function(){fin(null)})});
+  }
+  evs.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});
+}catch(e){}})();
+
+</script>
+<script>/* visit summary: time on page, scroll, sections seen, clicks */
+(function(){try{
+  var t0=Date.now(),maxS=0,seen=[],clicks=[],done=false;
+  function sc(){var h=document.documentElement,y=(window.pageYOffset||h.scrollTop||0)+innerHeight,p=Math.min(100,Math.round(y/Math.max(h.scrollHeight,1)*100));if(p>maxS)maxS=p}
+  addEventListener('scroll',sc,{passive:true});sc();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=(e.target.innerText||'').trim().slice(0,60);if(t&&seen.indexOf(t)<0)seen.push(t)}})},{threshold:0.6});
+    document.querySelectorAll('h2').forEach(function(h){io.observe(h)})}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var l=(a.innerText||a.getAttribute('href')||'').replace(/\s+/g,' ').trim().slice(0,50);if(l&&clicks.indexOf(l)<0)clicks.push(l)},true);
+  function leave(){var c=window.__csms;if(done||!c||!c.sent)return;done=true;
+    var s=Math.round((Date.now()-t0)/1000),dur=s<60?s+' seconds':Math.floor(s/60)+' min '+(s%60)+' sec';
+    var f=new FormData();f.append('access_key',W3K);
+    f.append('subject','Visit summary: '+c.page+(c.city?' ('+c.city+')':'')+', '+dur);
+    f.append('from_name','Preview alert');
+    f.append('message','Someone just left (or switched away from) the '+c.page+'.');
+    f.append('time_on_page',dur);
+    f.append('scrolled',maxS+'% of the page');
+    f.append('sections_seen',seen.length?seen.join(' | '):'none past the top');
+    f.append('clicked',clicks.length?clicks.join(' | '):'nothing');
+    try{navigator.sendBeacon('https://api.web3forms.com/submit',f)}catch(e){}}
+  addEventListener('pagehide',leave);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave()});
+}catch(e){}})();
+</script>
+
+</body>
+</html>
