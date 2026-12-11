@@ -240,12 +240,13 @@ var W3K='793880fe-3883-4ca7-bd3a-c33b97d4d3ba';
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=(e.target.innerText||'').trim().slice(0,60);if(t&&seen.indexOf(t)<0)seen.push(t)}})},{threshold:0.6});
     document.querySelectorAll('h2').forEach(function(h){io.observe(h)})}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var l=(a.innerText||a.getAttribute('href')||'').replace(/\s+/g,' ').trim().slice(0,50);if(l&&clicks.indexOf(l)<0)clicks.push(l)},true);
-  function leave(){var c=window.__csms;if(done||!c||!c.sent)return;done=true;
+  function leave(){report('leave')}
+  function report(kind){var c=window.__csms;if(!c||!c.sent||done)return;if(kind==='leave')done=true;
     var s=Math.round((Date.now()-t0)/1000),dur=s<60?s+' seconds':Math.floor(s/60)+' min '+(s%60)+' sec';
     var f=new FormData();f.append('access_key',W3K);
-    f.append('subject','Visit summary: '+c.page+(c.city?' ('+c.city+')':'')+', '+dur);
+    f.append('subject',(kind==='leave'?'Visit summary: ':(kind==='15'?'Still reading (15 sec): ':'Still reading (2 min): '))+c.page+(c.city?' ('+c.city+')':'')+', '+dur);
     f.append('from_name','Preview alert');
-    f.append('message','Someone just left (or switched away from) the '+c.page+'.');
+    f.append('message',kind==='leave'?'Someone just left (or switched away from) the '+c.page+'.':'Someone is still on the '+c.page+' right now. This is a live check-in, sent while they read.');
     f.append('time_on_page',dur);
     f.append('scrolled',maxS+'% of the page');
     f.append('sections_seen',seen.length?seen.join(' | '):'none past the top');
@@ -253,6 +254,7 @@ var W3K='793880fe-3883-4ca7-bd3a-c33b97d4d3ba';
     try{navigator.sendBeacon('https://api.web3forms.com/submit',f)}catch(e){}}
   addEventListener('pagehide',leave);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave()});
+  var ck={};setInterval(function(){var c=window.__csms;if(!c||!c.sent||done)return;if(!c.t1)c.t1=Date.now();var e=(Date.now()-c.t1)/1000;if(e>=15&&!ck.a){ck.a=1;report('15')}if(e>=120&&!ck.b){ck.b=1;report('120')}},1000);
 }catch(e){}})();
 </script>
 </body>
