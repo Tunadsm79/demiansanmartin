@@ -71,6 +71,34 @@ li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;bor
 .me .mark{width:25px;height:25px;flex:none}
 .me .nm{color:#7A1F2B}.me .nm span{color:var(--tag)}
 @media (max-width:420px){.me{font-size:15px;gap:7px}.me .mark{width:23px;height:23px}}
+
+.rc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+.rc div{background:#111B22;color:#fff;border-radius:8px;padding:10px 10px 9px;border-bottom:4px solid var(--tag)}
+.rc b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;color:#fff}
+.rc span{display:block;font-size:13px;line-height:1.25;color:#c7d1d7;margin-top:4px}
+.src{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+@media(max-width:800px){.rc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.rc{gap:6px}.rc div{padding:.07in .08in}.rc b{font-size:20pt}.rc span{font-size:8pt}.src{font-size:7.8pt}}
+.p2 .band h1{font-size:clamp(30px,4.6vw,44px)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:6px 0 14px}
+.st{display:flex;flex-direction:column;gap:6px}
+.st .ph{height:150px;border-radius:8px;overflow:hidden;background:#111B22}
+.st .ph img,.mos img{width:100%;height:100%;object-fit:cover;display:block}
+.st b{font:800 16px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.st b i{font-style:normal;color:var(--tag);margin-right:5px}
+.st span{font-size:14px;line-height:1.35;color:var(--body)}
+.mos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:150px 150px;gap:8px;margin-bottom:14px}
+.mos div{border-radius:8px;overflow:hidden}
+.mos .tall{grid-row:span 2}
+.hard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#111B22;color:#fff;border-radius:10px;padding:16px 18px;position:relative}
+.hard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tag);border-radius:10px 0 0 10px}
+.hard h3{color:#fff;font-size:20px;margin-bottom:6px}
+.hard p,.hard li{color:#c7d1d7;font-size:14.5px}
+.hard li::before{background:var(--tag)}
+.hard .big{font:800 20px/1.25 "Barlow Condensed",sans-serif;color:#fff;align-self:center}
+.hard .big em{font-style:normal;color:#F08A62}
+@media(max-width:800px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.mos{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px 140px}.mos .tall{grid-row:span 1;grid-column:span 2}.hard{grid-template-columns:minmax(0,1fr)}}
+@media print{.p2{break-before:page;page-break-before:always}.st .ph{height:1.6in}.mos{grid-template-rows:1.95in 1.95in}.st b{font-size:11pt}.st span{font-size:8.6pt}.hard{padding:.12in .16in}.hard p,.hard li{font-size:9pt}.hard h3{font-size:12pt}.hard .big{font-size:13pt}.flow{gap:8px;margin:4px 0 10px}}
 </style>
 <script>try{if(localStorage.getItem('csms_me')!=='1'&&!/[?&]me=1/.test(location.search)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpzyjlzcku");}}catch(e){}</script>
 </head>
@@ -86,59 +114,86 @@ li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;bor
     <div class="contact">Gulfport, Mississippi · <a href="mailto:demiansanmartin746@gmail.com">demiansanmartin746@gmail.com</a> · <a href="https://demiansanmartin.com">demiansanmartin.com</a> · <a href="https://demiansanmartin.com/built.html">Case study</a> · <a href="https://www.linkedin.com/in/demian-san-martin-a7100129b/">LinkedIn</a></div>
   </header>
   <div class="inner">
-    <p class="sum">I've done every step of selling online myself, from dismantling, cleaning and identifying used marine parts to photographing, pricing, listing, shipping and handling customers. I built a complete e-commerce platform with AI, and running a boatyard's parts department, I doubled the weekly sales pace.</p>
-<h2>WHAT I BUILT (BILGE RAT PLATFORM)</h2>
-<p>Not a demo (<a href="https://demiansanmartin.com/built.html">full case study at demiansanmartin.com/built.html</a>): a working system built in 350+ hours with AI (88,000+ lines of code, 1,240+ automated tests). Real parts went through it from start to finish, from a salvaged boat to a sale. How it works:</p>
-<ul class="two">
-<li>A phone app captures each part with photos in the yard.</li>
-<li>AI reads the part numbers from the photos and researches them; a second AI check reviews the work before I approve it.</li>
-<li>Prices come from dealer retail and current market data, with suggested quick, normal and premium prices.</li>
-<li>Listings are written by fixed rules that block any claim the evidence doesn't support, then post straight to eBay.</li>
-<li>The same inventory feeds an online store kept in sync with eBay.</li>
-<li>It is built to run more than one business, each with its own inventory.</li>
-</ul>
+    <p class="sum">In June 2026 I walked into a boatyard parts department with nothing: no inventory system, no bins, no process, parts on the floor. I built and set up the whole e-commerce operation myself, from the inventory system to live listings on eBay and Facebook, and nearly tripled the store's eBay impressions.</p>
 <h2>EXPERIENCE</h2>
-<div class="job"><h3>Parts Manager, E-Commerce Operations</h3><div class="meta">Pass Christian Yacht Works · Pass Christian, MS · June 2026 – present</div>
-<p>Took over after the previous manager quit (no SKUs, parts on the floor) and rebuilt the department from scratch. Sales pace up about 100% over his first 115 days; 370+ parts listed. <strong>eBay data, my first 90 days vs. the prior 90: impressions +122%, units sold +83%, zero ad spend.</strong> Duties:</p>
+<div class="job"><h3>Parts and E-Commerce Operations Manager</h3><div class="meta">Pass Christian Yacht Works (contract) · Pass Christian, MS · June 2026 – present</div>
+<div class="rc">
+<div><b>+82%</b><span>parts sold per day</span></div>
+<div><b>+180%</b><span>eBay impressions</span></div>
+<div><b>+110%</b><span>listing views</span></div>
+<div><b>510</b><span>active listings</span></div>
+<div><b>78%</b><span>of 2026's parts sold came after I started</span></div>
+<div><b>$0</b><span>ad spend, all organic</span></div>
+</div>
+<p class="src">eBay Seller Hub, June 10 to December 10, 2026, compared per day with the 90 days before I started.</p>
 <ul class="two">
-<li>Dismantling and cleaning parts from salvage boats and engines</li>
-<li>Running intake: logging every part with its source, photos and a barcode tag</li>
-<li>Identifying parts from part numbers, casting numbers and OEM references</li>
-<li>Photographing parts and documenting condition and testing</li>
-<li>Researching market value and setting prices</li>
-<li>Writing and posting eBay listings: titles, item specifics, condition and compatibility</li>
-<li>Managing the warehouse: racks, bins, barcode put-away and inventory accuracy</li>
-<li>Running sales channels: eBay, the online store and Facebook</li>
-<li>Answering buyer questions and handling customer service</li>
-<li>Packing, shipping and handling returns</li>
-<li>Tracking sales, inventory and results with dashboards and reports</li>
-<li>Training and supervising the intake helper</li>
-<li>Planning the operation and setting goals to reach sales targets</li>
+<li>Built the department from scratch after the previous manager left: no SKUs, no locations, parts on the floor.</li>
+<li>Designed, built and set up the inventory system myself with AI: barcode labels, dynamic bin locations, scan the bin, scan the part.</li>
+<li>Gave every part a permanent ID tied to its donor engine or boat; labels print as soon as photos are done.</li>
+<li>Laid out racks, shelves and bins for the whole shop, with a barcode on every storage spot.</li>
+<li>Identify every part from part numbers, casting numbers and factory catalogs.</li>
+<li>Price from real sold listings; write listings with the part number first and every flaw shown.</li>
+<li>Run the e-commerce side end to end: eBay, Facebook Marketplace, buyer messages, packing, shipping and returns.</li>
+<li>Built an owner dashboard for sales, new listings and active inventory.</li>
+<li>Wrote the season plan with weekly sales targets and staffing; train and direct a full-time helper.</li>
 </ul></div>
-<h2>BUSINESS SIDE (BILGE RAT)</h2>
-<p>Tracking site visitors with Google Analytics and Microsoft Clarity, starting marketing campaigns and building sales projections.</p>
+<div class="job"><h3>Bilge Rat Parts Platform</h3><div class="meta">My software, built and run for a client · 2026 – present</div>
+<p>The inventory and listing platform that runs the parts operation above, built by me as a 1099 contractor: 350+ hours of work with AI, 88,000+ lines of code, 1,240+ automated tests. Real parts have gone through it from salvaged boat to sale (<a href="https://demiansanmartin.com/built.html">case study</a>).</p><ul class="two">
+<li>A phone app captures each part with photos right in the yard.</li>
+<li>AI reads part numbers from the photos and researches them; a second AI check reviews the work before I approve it.</li>
+<li>Prices come from dealer retail and live market data, with quick, normal and premium options.</li>
+<li>Listings follow fixed rules that block any claim the evidence doesn't support, then post straight to eBay.</li>
+<li>The same inventory feeds an online store kept in sync with eBay.</li>
+<li>Built to run more than one business, each with its own inventory.</li>
+</ul></div>
 <h2>EARLIER EXPERIENCE</h2>
-<div class="pair"><div class="job"><h3>Diesel Mechanic and Driver</h3><div class="meta">GNX · Gulfport, MS · 2025 – Mar 2026</div>
-<ul><li>Diagnosed DEF system problems; got all five down trucks back on the road.</li><li>Drove trucks to and from the Port of Gulfport (Chiquita freight).</li></ul></div>
-<div class="job"><h3>Independent Online Seller</h3><div class="meta">Self-employed · Gulfport, MS · 2024 – 2025</div>
-<ul><li>Bought, listed and resold items online between jobs.</li></ul></div></div>
-<div class="pair"><div class="job"><h3>Professional Truck Driver</h3><div class="meta">Over-the-road trucking · 2022 – 2024</div>
-<ul><li>Long-haul freight under a CDL; holder of my own MC trucking authority.</li></ul></div>
-<div class="job"><h3>Marina Manager</h3><div class="meta">Westland Marina · Titusville, FL · 2019 – 2022</div>
-<ul><li>Managed daily marina and boatyard operations.</li><li>Ran haul-outs with a 50-ton travel lift on boats up to 65 feet.</li></ul></div></div>
+<p>Diesel Mechanic and Driver, GNX, Gulfport, MS, 2025 – 2026 · Independent Online Seller, 2024 – 2025 · Professional Truck Driver (CDL, own MC authority), 2022 – 2024 · Marina Manager, Westland Marina, Titusville, FL, 2019 – 2022</p>
 <h2>SKILLS</h2>
 <div class="sk">
-<div><b>AI and software</b>building tools and full systems with AI; automation, dashboards, reporting</div>
-<div><b>Marketplaces and stores</b>eBay Seller Hub, Shopify (registered Partner), Google Shopping, Facebook Marketplace</div>
-<div><b>Parts and hands-on</b>marine part identification, OEM parts diagrams, condition grading; diesel and marine mechanics; CDL</div>
-<div><b>Analytics and marketing</b>Google Analytics, Microsoft Clarity, marketing campaigns, sales projections</div>
-<div><b>Operations</b>barcode inventory, warehouse layout, shipping and returns, training staff</div>
-
-<div><b>Work style</b>accuracy first, owns the whole job, team player, learns fast</div>
-
+<div><b>Marketplaces</b>eBay Seller Hub, Facebook Marketplace, Shopify (registered Partner), Google Shopping</div>
+<div><b>Operations</b>barcode inventory, warehouse layout, intake, shipping and returns, training staff</div>
+<div><b>AI and data</b>building systems with AI, dashboards, Google Analytics, Microsoft Clarity</div>
+<div><b>Parts</b>marine part ID from part and casting numbers, OEM diagrams, condition grading</div>
+<div><b>Hands-on</b>diesel and marine mechanics, haul-outs with a 50-ton travel lift, CDL</div>
+<div><b>Work style</b>accuracy first, owns the whole job, learns fast</div>
 </div>
+
   </div>
-</article></div>
+</article>
+<article class="sheet p2">
+  <header class="band">
+    <h1>How the work gets done<span>.</span></h1>
+    <div class="sub">Salvaged boat to shipped part <em>·</em> photos from the yard, June 2026 to now</div>
+  </header>
+  <div class="inner">
+  <div class="flow">
+    <div class="st"><div class="ph"><img src="work/haul.jpg" alt="Boat hanging in the travel lift"></div><b><i>1</i>Haul out</b><span>Boats come out of the water on the travel lift and go to the teardown area.</span></div>
+    <div class="st"><div class="ph"><img src="work/cabin.jpg" alt="Boat cabin with the floor torn out"></div><b><i>2</i>Tear down</b><span>Cabins, decks, engines and electrical get stripped. Every part is logged to the boat it came from.</span></div>
+    <div class="st"><div class="ph"><img src="work/ident.jpg" alt="Part identification screen" style="object-position:left top"></div><b><i>3</i>Identify</b><span>No box, no barcode. I read part and casting numbers and match them to factory catalogs.</span></div>
+    <div class="st"><div class="ph"><img src="work/racks.jpg" alt="Pallet racks with colored bins"></div><b><i>4</i>Label and shelve</b><span>Each part gets a permanent ID and barcode, and a scanned bin location.</span></div>
+    <div class="st"><div class="ph"><img src="work/store.jpg" alt="Online store page for a Sea Ray" style="object-position:left top"></div><b><i>5</i>List and ship</b><span>Priced from real sold listings, listed on eBay and Facebook, packed and shipped.</span></div>
+  </div>
+  <div class="mos">
+    <div class="tall"><img src="work/deck.jpg" alt="Deck opened over twin engines"></div>
+    <div><img src="work/engine.jpg" alt="Diesel engine in the engine room"></div>
+    <div><img src="work/panel.jpg" alt="Electrical panel pulled from a boat"></div>
+    <div><img src="work/bench.jpg" alt="Pulled parts on a workbench"></div>
+    <div><img src="work/desk.jpg" alt="Shop dog at the computer workstation"></div>
+  </div>
+  <div class="hard">
+    <div>
+      <h3>Why marine salvage is the hard version</h3>
+      <ul>
+        <li>Parts come out of boats that sat for years: no box, no label, numbers worn or painted over.</li>
+        <li>One wrong number means a return, so every ID is checked against the maker's catalog.</li>
+        <li>There was no system, so I built the barcodes, bins and tracking myself.</li>
+      </ul>
+    </div>
+    <div class="big">If I can identify and sell parts like these, <em>barcoded, boxed inventory</em> is the easy part. Give me a scanner and a SKU and I'll fly through it.</div>
+  </div>
+  </div>
+</article>
+</div>
 
 
 <script>window.CSMS_PAGE="Resume page (job site)";
